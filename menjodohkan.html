@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>Menjodohkan Gambar dan Kata</title>
+  <style>
+    body {
+      background-color: #ccffcc; /* hijau muda */
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 20px;
+    }
+    .card {
+      margin: 15px;
+      padding: 10px;
+      border: 2px solid #666;
+      border-radius: 10px;
+      background: #fff;
+      width: 220px;
+      text-align: center;
+    }
+    .card img {
+      max-width: 200px;
+      max-height: 150px;
+      border-radius: 10px;
+    }
+    .dropzone {
+      margin-top: 10px;
+      min-height: 40px;
+      border: 2px dashed #aaa;
+      border-radius: 8px;
+      line-height: 40px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #333;
+    }
+    .words {
+      margin: 20px;
+    }
+    .word {
+      display: inline-block;
+      margin: 10px;
+      padding: 10px 15px;
+      background: #f0f0f0;
+      border: 2px solid #999;
+      border-radius: 8px;
+      cursor: grab;
+      font-size: 22px;
+    }
+    button {
+      margin: 10px;
+      padding: 10px 20px;
+      font-size: 18px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    #feedback {
+      margin-top: 20px;
+      font-size: 22px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h2>🌿 Menjodohkan Gambar dengan Kata (Drag & Drop) 🌙</h2>
+  
+  <div class="container">
+    <div class="card">
+      <img src="https://yiari.or.id/wp-content/uploads/2025/01/Hutan-Musim-5.webp" alt="Hutan">
+      <div class="dropzone" data-answer="غَابَةٌ"></div>
+    </div>
+    <div class="card">
+      <img src="https://www.tirtamandiri.com/wp-content/uploads/2021/01/mckenzie-river-5129717_640.jpg" alt="Sungai">
+      <div class="dropzone" data-answer="نَهْرٌ"></div>
+    </div>
+    <div class="card">
+      <img src="https://edoo.id/wp-content/uploads/2023/12/Negara-Tanpa-Malam-Hari-1024x650.jpg" alt="Matahari">
+      <div class="dropzone" data-answer="شَمْسٌ"></div>
+    </div>
+    <div class="card">
+      <img src="https://static.promediateknologi.id/crop/0x0:0x0/750x500/webp/photo/p2/82/2024/10/18/Hunter-Moon-1182257841.jpg" alt="Bulan">
+      <div class="dropzone" data-answer="قَمَرٌ"></div>
+    </div>
+    <div class="card">
+      <img src="https://egsa.geo.ugm.ac.id/wp-content/uploads/sites/94/2023/04/ovt-egsa-jejak-gunung-1-540x311.jpg" alt="Gunung">
+      <div class="dropzone" data-answer="جَبَلٌ"></div>
+    </div>
+  </div>
+  
+  <div class="words" id="words">
+    <div class="word" draggable="true">غَابَةٌ</div>
+    <div class="word" draggable="true">نَهْرٌ</div>
+    <div class="word" draggable="true">شَمْسٌ</div>
+    <div class="word" draggable="true">قَمَرٌ</div>
+    <div class="word" draggable="true">جَبَلٌ</div>
+  </div>
+  
+  <button onclick="checkAnswers()">Hasil</button>
+  <button onclick="resetGame()">Reset</button>
+  
+  <div id="feedback"></div>
+  
+  <script>
+    const words = document.querySelectorAll('.word');
+    const dropzones = document.querySelectorAll('.dropzone');
+    const wordsContainer = document.getElementById('words');
+
+    words.forEach(word => {
+      word.addEventListener('dragstart', e => {
+        e.dataTransfer.setData('text/plain', word.textContent);
+        setTimeout(() => {
+          word.style.display = 'none';
+        }, 0);
+      });
+    });
+
+    dropzones.forEach(zone => {
+      zone.addEventListener('dragover', e => {
+        e.preventDefault();
+        zone.style.background = "#d0ffd0";
+      });
+      zone.addEventListener('dragleave', () => {
+        zone.style.background = "";
+      });
+      zone.addEventListener('drop', e => {
+        e.preventDefault();
+        const data = e.dataTransfer.getData('text/plain');
+        zone.textContent = data;
+        zone.style.background = "";
+      });
+    });
+
+    function checkAnswers() {
+      let correct = true;
+      dropzones.forEach(zone => {
+        if (zone.textContent.trim() !== zone.dataset.answer.trim()) {
+          correct = false;
+        }
+      });
+      document.getElementById('feedback').textContent = correct 
+        ? "🌟 Hebat! Jawaban Anda Benar 🌟" 
+        : "❌ Maaf Jawaban Anda Salah, Ulangi Lagi ❌";
+    }
+
+    function resetGame() {
+      dropzones.forEach(zone => {
+        zone.textContent = "";
+      });
+      wordsContainer.innerHTML = `
+        <div class="word" draggable="true">غَابَةٌ</div>
+        <div class="word" draggable="true">نَهْرٌ</div>
+        <div class="word" draggable="true">شَمْسٌ</div>
+        <div class="word" draggable="true">قَمَرٌ</div>
+        <div class="word" draggable="true">جَبَلٌ</div>
+      `;
+      const newWords = document.querySelectorAll('.word');
+      newWords.forEach(word => {
+        word.addEventListener('dragstart', e => {
+          e.dataTransfer.setData('text/plain', word.textContent);
+          setTimeout(() => {
+            word.style.display = 'none';
+          }, 0);
+        });
+      });
+      document.getElementById('feedback').textContent = "";
+    }
+  </script>
+</body>
+</html>
